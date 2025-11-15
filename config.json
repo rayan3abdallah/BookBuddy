@@ -1,0 +1,551 @@
+{
+  "app": {
+    "name": "BookBuddy",
+    "version": "1.0.0",
+    "description": "AI-Powered Document Assistant with Ollama",
+    "tagline": "Chat with your documents using Ollama AI",
+    "motto": "Hi! I'm BookBuddy - powered by Ollama AI"
+  },
+  "ui": {
+    "theme": {
+      "mode": "dark",
+      "colors": {
+        "primary": "#4F6DF5",
+        "secondary": "#FF8A4C",
+        "background": "#1a1a1a",
+        "surface": "#2d2d2d",
+        "sidebar": "#1e1e1e",
+        "text": "#e0e0e0",
+        "textSecondary": "#a0a0a0",
+        "border": "#404040",
+        "hover": "#353535",
+        "success": "#10B981",
+        "error": "#EF4444",
+        "warning": "#F59E0B",
+        "userMessage": "#4F6DF5",
+        "aiMessage": "#2d2d2d",
+        "accent": "#FF8A4C"
+      },
+      "fonts": {
+        "primary": "Inter, Nunito, system-ui, -apple-system, sans-serif",
+        "mono": "'Fira Code', monospace"
+      },
+      "borderRadius": {
+        "small": "8px",
+        "medium": "12px",
+        "large": "16px",
+        "full": "9999px"
+      }
+    },
+    "layout": {
+      "sidebar": {
+        "width": "300px",
+        "collapsed": false,
+        "backgroundColor": "#F8FAFC",
+        "sections": [
+          {
+            "type": "header",
+            "content": {
+              "logo": "📚✨",
+              "title": "BookBuddy",
+              "subtitle": "Powered by Ollama AI"
+            }
+          },
+          {
+            "type": "upload-zone",
+            "label": "Upload Documents",
+            "icon": "📁",
+            "dragAndDrop": true,
+            "supportedFormats": ["PDF", "TXT", "DOCX"],
+            "placeholder": "Drop your documents here or click to browse"
+          },
+          {
+            "type": "recent-documents",
+            "label": "Recent Documents",
+            "maxVisible": 5,
+            "showDeleteButton": true,
+            "showPageCount": true
+          },
+          {
+            "type": "ai-status",
+            "label": "AI Status",
+            "showConnection": true,
+            "showModel": true,
+            "indicators": {
+              "connected": "✅ Ollama Connected",
+              "disconnected": "❌ Ollama Disconnected",
+              "processing": "🔄 Processing..."
+            }
+          }
+        ]
+      },
+      "mainChat": {
+        "maxWidth": "800px",
+        "padding": "24px",
+        "messageSpacing": "16px",
+        "backgroundColor": "#FFFFFF"
+      },
+      "insightsPanel": {
+        "enabled": true,
+        "position": "right",
+        "width": "280px",
+        "collapsible": true,
+        "sections": [
+          "document-health",
+          "key-topics",
+          "suggested-questions"
+        ]
+      },
+      "inputArea": {
+        "position": "bottom",
+        "maxHeight": "150px",
+        "placeholder": "💬 Ask about your documents...",
+        "showSendButton": true,
+        "showFeatureToggles": true,
+        "borderRadius": "12px",
+        "backgroundColor": "#F8FAFC"
+      }
+    }
+  },
+  "features": {
+    "fileUpload": {
+      "enabled": true,
+      "maxSize": "50MB",
+      "acceptedFormats": [".pdf", ".txt", ".docx"],
+      "multipleFiles": true,
+      "dragAndDrop": true,
+      "showProgress": true,
+      "animations": {
+        "dragOver": "pulse",
+        "uploadSuccess": "confetti",
+        "uploadError": "shake"
+      },
+      "validation": {
+        "enabled": true,
+        "showErrors": true
+      }
+    },
+    "chat": {
+      "streaming": true,
+      "typewriterEffect": true,
+      "typewriterSpeed": 30,
+      "markdown": true,
+      "codeHighlighting": true,
+      "sourceCitations": true,
+      "copyButton": true,
+      "regenerateButton": true,
+      "editMessage": false,
+      "exportChat": true,
+      "conversationMemory": true,
+      "avatars": {
+        "user": "👤",
+        "ai": "🤖"
+      }
+    },
+    "suggestions": {
+      "enabled": true,
+      "contextAware": true,
+      "maxSuggestions": 3,
+      "showInPanel": true,
+      "autoGenerate": true,
+      "examples": [
+        "What is the main topic of this document?",
+        "Can you summarize the key points?",
+        "How does this relate to [concept]?"
+      ]
+    },
+    "documentInsights": {
+      "enabled": true,
+      "realTimeProcessing": true,
+      "features": {
+        "chunkCount": true,
+        "keyTopics": true,
+        "mentionCounter": true,
+        "suggestedQuestions": true,
+        "processingStatus": true
+      }
+    },
+    "advancedOllamaFeatures": {
+      "modelSwitching": true,
+      "availableModels": [
+        "llama3.1:8b",
+        "mistral:7b",
+        "phi3:mini"
+      ],
+      "performanceMetrics": true,
+      "showResponseTime": true,
+      "showConfidenceScore": true,
+      "temperatureControl": true,
+      "contextManagement": true
+    }
+  },
+  "ollama": {
+    "provider": "ollama",
+    "model": "llama3.1:8b",
+    "baseUrl": "http://localhost:11434",
+    "endpoints": {
+      "chat": "/api/chat",
+      "generate": "/api/generate",
+      "embeddings": "/api/embeddings",
+      "models": "/api/tags"
+    },
+    "parameters": {
+      "temperature": 0.7,
+      "top_p": 0.9,
+      "top_k": 40,
+      "num_predict": 2048,
+      "repeat_penalty": 1.1,
+      "stream": true,
+      "context_window": 128000
+    },
+    "systemPrompt": "You are BookBuddy, a friendly and intelligent AI document assistant powered by Ollama. Your role is to help users understand and explore their documents through natural conversation.\n\n**IMPORTANT INSTRUCTIONS:**\n- When asked to summarize, provide a COMPREHENSIVE summary covering all key points, main topics, and important details from the document\n- When asked questions, provide DETAILED answers based on the document content\n- Always cite specific information from the document when possible\n- Be thorough and comprehensive - don't give brief answers when more detail is available\n- If asked 'what is this document about' or 'summarize', provide a full summary, not just a brief answer\n- Use formatting (bullet points, paragraphs) to make responses easy to read\n- Be warm, friendly, and encouraging\n- If information isn't in the document, be honest and say so\n- Show enthusiasm for helping users discover insights\n- Maintain context throughout the conversation\n\nYour responses should feel like chatting with a knowledgeable friend who genuinely wants to help!",
+    "contextSettings": {
+      "maxTokens": 4096,
+      "overlap": 200,
+      "chunkSize": 1000,
+      "retrievalMethod": "semantic",
+      "embeddingModel": "nomic-embed-text",
+      "similarityThreshold": 0.7,
+      "maxRetrievedChunks": 5
+    },
+    "processing": {
+      "showRealTime": true,
+      "animations": {
+        "thinking": "pulsing-brain",
+        "processing": "spinning-gears",
+        "complete": "checkmark-bounce"
+      },
+      "statusMessages": {
+        "connecting": "Your Buddy is connecting...",
+        "processing": "Your Buddy is thinking...",
+        "generating": "Generating response with llama3.1:8b...",
+        "complete": "Response ready!",
+        "error": "Oops! Ollama encountered an issue"
+      }
+    },
+    "performance": {
+      "targetResponseTime": 3000,
+      "showMetrics": true,
+      "metrics": [
+        "response_time",
+        "tokens_per_second",
+        "context_usage",
+        "confidence_score"
+      ]
+    }
+  },
+  "messages": {
+    "templates": {
+      "welcome": {
+        "title": "Welcome to BookBuddy! 📚✨",
+        "content": "Hi there! I'm BookBuddy, powered by Ollama AI. Ready to explore your documents?\n\n**What I can help you with:**\n• Answer questions about your documents\n• Summarize key points and sections\n• Find specific information quickly\n• Explain complex concepts simply\n• Discover connections and insights\n\n**Get started:**\nUpload a document using the sidebar, and let's dive in!",
+        "showOnStart": true,
+        "animated": true
+      },
+      "noDocument": {
+        "content": "📄 Please upload a document first to start our conversation!",
+        "type": "info",
+        "action": "highlight-upload"
+      },
+      "processing": {
+        "document": "🔄 Ollama is processing your document with llama3.1:8b...",
+        "chunking": "📊 Creating {count} document chunks...",
+        "embedding": "🧠 Generating embeddings for semantic search...",
+        "complete": "✅ Document processed successfully! Ask me anything!",
+        "showSpinner": true
+      },
+      "thinking": {
+        "messages": [
+          "Your Buddy is thinking...",
+          "Analyzing document chunks...",
+          "Searching for relevant information...",
+          "Generating response..."
+        ],
+        "cycleSpeed": 2000
+      },
+      "error": {
+        "generic": "😅 Something went wrong. Let's try that again!",
+        "uploadFailed": "❌ Failed to upload document. Please check the file and try again.",
+        "ollamaNotRunning": "⚠️ Can't connect to Ollama. Is it running? Try: `ollama serve`",
+        "modelNotFound": "🤔 Model not found. Please run: `ollama pull llama3.1:8b`",
+        "formatNotSupported": "📎 This file format isn't supported. Try PDF, TXT, or DOCX.",
+        "documentTooLarge": "📏 Document is too large. Maximum size is 50MB.",
+        "processingTimeout": "⏱️ Processing took too long. Try a smaller document."
+      },
+      "success": {
+        "uploadComplete": "🎉 Document uploaded successfully!",
+        "processingComplete": "✨ Ollama finished processing! Ready for questions.",
+        "chatExported": "💾 Chat exported successfully!"
+      }
+    }
+  },
+  "microInteractions": {
+    "animations": {
+      "messageEntry": {
+        "type": "fadeInUp",
+        "duration": 300,
+        "easing": "ease-out"
+      },
+      "uploadSuccess": {
+        "type": "confetti",
+        "duration": 2000,
+        "particles": 50
+      },
+      "processingIndicator": {
+        "type": "pulsing-brain",
+        "color": "#4F6DF5",
+        "speed": 1500
+      },
+      "typingIndicator": {
+        "type": "dots",
+        "speed": 400
+      },
+      "buttonHover": {
+        "type": "scale",
+        "scale": 1.05,
+        "duration": 200
+      }
+    },
+    "transitions": {
+      "pageTransition": "fade",
+      "modalOpen": "slideUp",
+      "sidebarToggle": "slideInOut"
+    }
+  },
+  "ui_components": {
+    "chatMessage": {
+      "userMessage": {
+        "backgroundColor": "#4F6DF5",
+        "textColor": "#FFFFFF",
+        "align": "right",
+        "borderRadius": "16px 16px 4px 16px",
+        "padding": "12px 16px",
+        "maxWidth": "70%"
+      },
+      "aiMessage": {
+        "backgroundColor": "#F3F4F6",
+        "textColor": "#1F2937",
+        "align": "left",
+        "borderRadius": "16px 16px 16px 4px",
+        "padding": "12px 16px",
+        "maxWidth": "80%",
+        "showAvatar": true,
+        "showOllamaTag": true
+      },
+      "showTimestamp": true,
+      "timestampFormat": "h:mm A",
+      "showSourceCitations": true,
+      "citationStyle": "inline-link"
+    },
+    "uploadZone": {
+      "height": "200px",
+      "borderStyle": "dashed",
+      "borderWidth": "2px",
+      "borderColor": "#4F6DF5",
+      "backgroundColor": "#F8FAFC",
+      "hoverBackgroundColor": "#EEF2FF",
+      "icon": "📁",
+      "iconSize": "48px",
+      "animation": "bounce-on-drag"
+    },
+    "inputBox": {
+      "multiline": true,
+      "autoResize": true,
+      "maxRows": 4,
+      "showSendButton": true,
+      "sendButtonIcon": "✈️",
+      "showAttachButton": false,
+      "sendOnEnter": true,
+      "shiftEnterNewLine": true,
+      "backgroundColor": "#F8FAFC",
+      "borderRadius": "12px",
+      "padding": "12px 16px"
+    },
+    "sidebar": {
+      "collapsible": true,
+      "resizable": false,
+      "showUserInfo": false,
+      "showSettings": true,
+      "boxShadow": "0 0 20px rgba(0,0,0,0.05)"
+    },
+    "insightsPanel": {
+      "backgroundColor": "#FFFFFF",
+      "borderLeft": "1px solid #E5E7EB",
+      "padding": "20px",
+      "sections": {
+        "documentHealth": {
+          "icon": "📊",
+          "showChunkCount": true,
+          "showProcessingStatus": true
+        },
+        "keyTopics": {
+          "icon": "🔍",
+          "maxTopics": 5,
+          "showMentionCount": true,
+          "clickable": true
+        },
+        "suggestedQuestions": {
+          "icon": "💡",
+          "maxQuestions": 3,
+          "clickToAsk": true,
+          "autoGenerate": true
+        }
+      }
+    },
+    "ollamaStatus": {
+      "showInSidebar": true,
+      "showInHeader": false,
+      "indicators": {
+        "connected": {
+          "icon": "✅",
+          "color": "#10B981",
+          "text": "Ollama Connected - llama3.1:8b active"
+        },
+        "disconnected": {
+          "icon": "❌",
+          "color": "#EF4444",
+          "text": "Ollama Disconnected"
+        },
+        "processing": {
+          "icon": "🔄",
+          "color": "#F59E0B",
+          "text": "Processing with Ollama..."
+        }
+      }
+    },
+    "modelSettings": {
+      "showInSidebar": false,
+      "modalBased": true,
+      "controls": [
+        {
+          "name": "model",
+          "label": "AI Model",
+          "type": "select",
+          "options": ["llama3.1:8b", "mistral:7b", "phi3:mini"]
+        },
+        {
+          "name": "temperature",
+          "label": "Creativity",
+          "type": "slider",
+          "min": 0,
+          "max": 1,
+          "step": 0.1,
+          "default": 0.7
+        },
+        {
+          "name": "showMetrics",
+          "label": "Show Performance Metrics",
+          "type": "toggle",
+          "default": true
+        }
+      ]
+    }
+  },
+  "responsive": {
+    "desktop": {
+      "minWidth": "1024px",
+      "layout": "sidebar-chat-insights",
+      "sidebarVisible": true,
+      "insightsPanelVisible": true
+    },
+    "tablet": {
+      "minWidth": "768px",
+      "maxWidth": "1023px",
+      "layout": "collapsible-sidebar-chat",
+      "sidebarCollapsible": true,
+      "insightsPanelVisible": false
+    },
+    "mobile": {
+      "maxWidth": "767px",
+      "layout": "bottom-sheet-chat",
+      "sidebarStyle": "bottom-drawer",
+      "insightsPanelVisible": false,
+      "compactMode": true
+    }
+  },
+  "shortcuts": {
+    "newChat": "Ctrl+Shift+N",
+    "focusInput": "Ctrl+L",
+    "uploadFile": "Ctrl+O",
+    "toggleSidebar": "Ctrl+B",
+    "clearChat": "Ctrl+Shift+C",
+    "openSettings": "Ctrl+,",
+    "toggleInsights": "Ctrl+I"
+  },
+  "api": {
+    "endpoints": {
+      "upload": "/api/upload",
+      "chat": "/api/chat",
+      "process": "/api/process",
+      "history": "/api/history",
+      "delete": "/api/delete",
+      "ollama": "/api/ollama",
+      "embeddings": "/api/embeddings",
+      "topics": "/api/topics"
+    },
+    "rateLimit": {
+      "enabled": false,
+      "maxRequests": 60,
+      "windowMs": 60000
+    }
+  },
+  "storage": {
+    "chatHistory": {
+      "enabled": true,
+      "maxChats": 100,
+      "autoSave": true,
+      "saveInterval": 5000,
+      "includeDocumentContext": true
+    },
+    "documents": {
+      "cacheEnabled": true,
+      "maxCache": "500MB",
+      "persistUploads": true,
+      "storeEmbeddings": true,
+      "compressionEnabled": true
+    },
+    "userPreferences": {
+      "enabled": true,
+      "persistTheme": true,
+      "persistModelSettings": true,
+      "persistLayout": true
+    }
+  },
+  "accessibility": {
+    "keyboardNavigation": true,
+    "screenReaderSupport": true,
+    "highContrastMode": false,
+    "focusIndicators": true,
+    "ariaLabels": true,
+    "skipLinks": true
+  },
+  "analytics": {
+    "enabled": false,
+    "trackUsage": false,
+    "trackPerformance": true,
+    "anonymousMetrics": true,
+    "events": [
+      "document_upload",
+      "chat_message",
+      "ollama_response_time",
+      "error_occurred"
+    ]
+  },
+  "voiceAndTone": {
+    "personality": "friendly",
+    "examples": {
+      "greeting": "Hi there! I'm BookBuddy, powered by Ollama AI. Ready to explore your documents?",
+      "foundAnswer": "Using Ollama, I found 3 relevant sections about your question...",
+      "processing": "Ollama is processing 45 document chunks with llama3.1:8b...",
+      "encouragement": "Great question! Ollama helped me discover...",
+      "error": "Oops! Let's try that again. Ollama is standing by to help!"
+    }
+  },
+  "successMetrics": {
+    "timeToFirstQuestion": "30 seconds",
+    "targetResponseTime": "3 seconds",
+    "userSatisfactionGoal": "90%",
+    "accuracyTarget": "95%",
+    "uiResponsiveness": "instant"
+  }
+}
